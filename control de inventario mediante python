@@ -1,0 +1,83 @@
+# PROGRAMA DE CONTROL DE INVENTARIO
+
+# 1. Matriz con los cinco articulos
+inventario = [
+    ["A001", "Arroz", 8, 20],
+    ["A002", "Aceite", 15, 10],
+    ["A003", "Azucar", 5, 12],
+    ["A004", "Leche", 12, 15],
+    ["A005", "Cafe", 20, 18]
+]
+
+# 2. Funcion para calcular el reabastecimiento del arroz
+def calcular_arroz(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+# 3. Funcion para calcular el reabastecimiento del aceite
+def calcular_aceite(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+# 4. Funcion para calcular el reabastecimiento del azucar
+def calcular_azucar(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+# 5. Funcion para calcular el reabastecimiento de la leche
+def calcular_leche(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+# 6. Funcion para calcular el reabastecimiento del cafe
+def calcular_cafe(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad = stock_minimo - stock_actual
+    else:
+        cantidad = 0
+    return cantidad
+
+# 7. Arreglo con las cinco funciones
+funciones = [
+    calcular_arroz,
+    calcular_aceite,
+    calcular_azucar,
+    calcular_leche,
+    calcular_cafe
+]
+
+# 8. Recorrer la matriz y ejecutar cada funcion
+resultados = []
+
+for i in range(len(inventario)):
+
+    articulo = inventario[i]
+
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = funciones[i](stock_actual, stock_minimo)
+
+    resultados.append([nombre, cantidad])
+
+# 9. Mostrar los resultados
+print("LISTA DE REABASTECIMIENTO")
+print("--------------------------------")
+
+for resultado in resultados:
+    print("Articulo:", resultado[0])
+    print("Cantidad a solicitar:", resultado[1])
+    print("--------------------------------")
